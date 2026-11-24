@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: UnitSpawnerRight
       objectReference: {fileID: 0}
+    - target: {fileID: 9034461971309408406, guid: 836f47c7ada92744ab4229d1aa3a308d, type: 3}
+      propertyPath: _unitPrefab
+      value: 
+      objectReference: {fileID: 149927096137708576, guid: 06aeb43a79cecfe45b7b29ab03d54164, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

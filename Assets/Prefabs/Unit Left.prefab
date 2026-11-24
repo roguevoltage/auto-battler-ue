@@ -10,8 +10,16 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2361101206773612202, guid: 63491e5f4ac1f754caede464d709cae5, type: 3}
       propertyPath: m_Name
-      value: Unit
+      value: Unit Left
       objectReference: {fileID: 0}
+    - target: {fileID: 5232737611557713126, guid: 63491e5f4ac1f754caede464d709cae5, type: 3}
+      propertyPath: _direction
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6325597588787543055, guid: 63491e5f4ac1f754caede464d709cae5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c5cea43ea174c9a40b182760e7c83d50, type: 2}
     - target: {fileID: 8859056524889163833, guid: 63491e5f4ac1f754caede464d709cae5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

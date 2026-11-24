@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5178925097987855861}
+  - component: {fileID: 9034461971309408406}
   - component: {fileID: 6600968453353900804}
   - component: {fileID: 377845902340741623}
   - component: {fileID: 2670609601087678150}
@@ -34,6 +35,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9034461971309408406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6946969114813553208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b02e58b1fc8b8db40b0922223e9ec976, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitSpawner
+  _unitPrefab: {fileID: 0}
+  CurrentSpawnInterval: 0
+  MaxSpawnInterval: 2
+  SpawnedUnits: []
 --- !u!33 &6600968453353900804
 MeshFilter:
   m_ObjectHideFlags: 0
