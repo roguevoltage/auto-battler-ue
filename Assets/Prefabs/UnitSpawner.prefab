@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5178925097987855861}
   - component: {fileID: 9034461971309408406}
+  - component: {fileID: 5604835069223742657}
   m_Layer: 0
   m_Name: UnitSpawner
   m_TagString: Untagged
@@ -32,7 +33,6 @@ Transform:
   m_Children:
   - {fileID: 7595265279993766634}
   - {fileID: 8723612513488894210}
-  - {fileID: 4185017963577834455}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9034461971309408406
@@ -52,6 +52,22 @@ MonoBehaviour:
   MaxSpawnInterval: 2
   UnitDefinitions: []
   SpawnedUnits: []
+--- !u!114 &5604835069223742657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6946969114813553208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f74111db1e6f9ed428cdd983339f67be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShockwaveCaster
+  Definition: {fileID: 11400000, guid: 7cdc14f13f866eb4b8dff2d1efd4b53b, type: 2}
+  _spawner: {fileID: 9034461971309408406}
+  Resources: 0
+  _currentCooldown: 0
 --- !u!1 &7504113233891449428
 GameObject:
   m_ObjectHideFlags: 0
@@ -164,68 +180,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1001 &1069103961600986010
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 5178925097987855861}
-    m_Modifications:
-    - target: {fileID: 3801622792326082637, guid: f2696167f0101d948b1d9da87fbba4e1, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3801622792326082637, guid: f2696167f0101d948b1d9da87fbba4e1, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.48
-      objectReference: {fileID: 0}
-    - target: {fileID: 3801622792326082637, guid: f2696167f0101d948b1d9da87fbba4e1, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3801622792326082637, guid: f2696167f0101d948b1d9da87fbba4e1, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3801622792326082637, guid: f2696167f0101d948b1d9da87fbba4e1, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3801622792326082637, guid: f2696167f0101d948b1d9da87fbba4e1, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3801622792326082637, guid: f2696167f0101d948b1d9da87fbba4e1, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3801622792326082637, guid: f2696167f0101d948b1d9da87fbba4e1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3801622792326082637, guid: f2696167f0101d948b1d9da87fbba4e1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3801622792326082637, guid: f2696167f0101d948b1d9da87fbba4e1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6447162830214465909, guid: f2696167f0101d948b1d9da87fbba4e1, type: 3}
-      propertyPath: m_Name
-      value: Shockwave
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: f2696167f0101d948b1d9da87fbba4e1, type: 3}
---- !u!4 &4185017963577834455 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3801622792326082637, guid: f2696167f0101d948b1d9da87fbba4e1, type: 3}
-  m_PrefabInstance: {fileID: 1069103961600986010}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &9122821844491378409
 PrefabInstance:
   m_ObjectHideFlags: 0

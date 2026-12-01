@@ -35,6 +35,11 @@ public class UnitCombat : MonoBehaviour
         _currentAttackInterval = _unit.Definition.AttackInterval;
     }
 
+    public void AddCooldown(float seconds)
+    {
+        _currentAttackInterval += seconds;
+    }
+
     public void Attack(Unit enemy)
     {
         enemy.Health.TakeDamage(
