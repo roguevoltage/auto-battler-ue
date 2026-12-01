@@ -273,6 +273,7 @@ Transform:
   - {fileID: 4336065517770810219}
   - {fileID: 4812251175543152201}
   - {fileID: 6153292426785519855}
+  - {fileID: 9168028447045266782}
   - {fileID: 144001642639289027}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -293,7 +294,54 @@ MonoBehaviour:
   Health: {fileID: 6839733165184285718}
   Behaviour: {fileID: 2837380517772880958}
   _movement: {fileID: 5232737611557713126}
+  Race: {fileID: 5910264926954900441}
   _combat: {fileID: 3508727578626065274}
+--- !u!1 &3569094443857008581
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9168028447045266782}
+  - component: {fileID: 5910264926954900441}
+  m_Layer: 0
+  m_Name: DefineRace
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9168028447045266782
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3569094443857008581}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.0053999997, y: 0.5602, z: 0.20897298}
+  m_LocalScale: {x: 3.3333333, y: 3.3333333, z: 2.7027028}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8859056524889163833}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5910264926954900441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3569094443857008581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38fb97c3b5539b44dac43c94e33616b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefineRace
+  unit: {fileID: 2207813216139171336}
+  playerUnit: 0
 --- !u!1 &3613473269968295669
 GameObject:
   m_ObjectHideFlags: 0
@@ -667,6 +715,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitHealth
   _unit: {fileID: 2207813216139171336}
   _currentHealth: 0
+  moneyManager: {fileID: 2632113287925371815, guid: 7c3e39683e05c144986e271d5eeeeabb, type: 3}
   TookDamage:
     m_PersistentCalls:
       m_Calls: []

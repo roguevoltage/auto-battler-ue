@@ -28,6 +28,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Archer
       objectReference: {fileID: 0}
+    - target: {fileID: 6839733165184285718, guid: 63491e5f4ac1f754caede464d709cae5, type: 3}
+      propertyPath: moneyText
+      value: 
+      objectReference: {fileID: 8609230689726688958, guid: faf3b7fce00007a46b031ff6d91030c4, type: 3}
     - target: {fileID: 8859056524889163833, guid: 63491e5f4ac1f754caede464d709cae5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

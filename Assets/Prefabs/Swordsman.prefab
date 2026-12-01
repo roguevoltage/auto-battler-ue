@@ -20,6 +20,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 1.2
       objectReference: {fileID: 0}
+    - target: {fileID: 2207813216139171336, guid: 63491e5f4ac1f754caede464d709cae5, type: 3}
+      propertyPath: Race
+      value: 
+      objectReference: {fileID: 3958685584200562519}
     - target: {fileID: 2361101206773612202, guid: 63491e5f4ac1f754caede464d709cae5, type: 3}
       propertyPath: m_Name
       value: Swordsman
@@ -69,3 +73,14 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 63491e5f4ac1f754caede464d709cae5, type: 3}
+--- !u!114 &3958685584200562519 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5910264926954900441, guid: 63491e5f4ac1f754caede464d709cae5, type: 3}
+  m_PrefabInstance: {fileID: 7274836443202272398}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38fb97c3b5539b44dac43c94e33616b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefineRace

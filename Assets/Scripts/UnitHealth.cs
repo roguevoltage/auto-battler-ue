@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using TMPro;
 
 public class UnitHealth : MonoBehaviour
 {
@@ -35,6 +36,10 @@ public class UnitHealth : MonoBehaviour
 
     private void Die()
     {
+        if(_unit.Race.playerUnit == false && _unit.Spawner.moneyManager != false)
+        {
+            _unit.Spawner.moneyManager.GetMoney();
+        }
         _unit.Spawner.RemoveUnit(_unit);
         Destroy(_unit.gameObject);
     }

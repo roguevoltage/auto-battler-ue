@@ -9,7 +9,8 @@ public class UnitSpawner : MonoBehaviour
     public float MaxSpawnInterval;
 
     public List<UnitDefinition> UnitDefinitions = new List<UnitDefinition>();
-
+    public bool playerTower;
+    public MoneyManager moneyManager;
 
     public List<Unit> SpawnedUnits = new List<Unit>();
 
@@ -37,7 +38,6 @@ public class UnitSpawner : MonoBehaviour
     public void SpawnUnit()
     {
         GameObject newGO = Instantiate(GetPrefabToSpawn(), transform.position, Quaternion.identity);
-
         Unit spawnedUnit = newGO.GetComponent<Unit>();
         spawnedUnit.Spawner = this;
         SpawnedUnits.Add(spawnedUnit);
