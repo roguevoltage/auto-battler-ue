@@ -15,8 +15,5 @@ MonoBehaviour:
   UnitName: Swordsman
   Prefab: {fileID: 4913770491142963748, guid: bdea858d3e577b244be35a1188f61ea9, type: 3}
   MaximumHealth: 10
-  AttackDamage: 2
-  AttackRange: 0.1
-  AttackPushback: 0.2
-  AttackInterval: 2
+  Weapon: {fileID: 11400000, guid: 7426ee936b56445c917967c4eb4e0753, type: 2}
   MovementSpeed: 0.6

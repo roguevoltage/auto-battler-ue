@@ -9,9 +9,11 @@ public class UnitCombat : MonoBehaviour
     [Header("Combat Stats")]
     [SerializeField] private float _currentAttackInterval;
 
+    public WeaponDefinition Weapon => _unit.Definition.Weapon;
+
     public float GetAttackRange()
     {
-        return _unit.Definition.AttackRange;
+        return Weapon.Range;
     }
 
     public bool IsOnCooldown()
@@ -32,7 +34,7 @@ public class UnitCombat : MonoBehaviour
 
     public void ResetAttackInterval()
     {
-        _currentAttackInterval = _unit.Definition.AttackInterval;
+        _currentAttackInterval = Weapon.Interval;
     }
 
     public void AddCooldown(float seconds)
@@ -42,11 +44,17 @@ public class UnitCombat : MonoBehaviour
 
     public void Attack(Unit enemy)
     {
-        enemy.Health.TakeDamage(
-            _unit.Definition.AttackDamage,
-            _unit.Definition.AttackPushback
-        );
-        
+        if(Weapon.Projectile != null)
+        {
+            // Ranged: the projectile applies the damage when it lands
+            Projectile.Launch(Weapon, _unit.transform.position, enemy);
+        }
+        else
+        {
+            // Melee: hit right away
+            enemy.Health.TakeDamage(Weapon.Damage, Weapon.Pushback);
+        }
+
         ResetAttackInterval();
     }
 
