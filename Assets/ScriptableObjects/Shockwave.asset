@@ -15,7 +15,7 @@ MonoBehaviour:
   ShockwaveName: Shockwave
   Prefab: {fileID: 6447162830214465909, guid: f2696167f0101d948b1d9da87fbba4e1, type: 3}
   Cooldown: 8
-  ResourceCost: 0
+  TriggerRange: 2.5
   UnitDamage: 1
   UnitCooldown: 1.5
   UnitPushback: 0.5

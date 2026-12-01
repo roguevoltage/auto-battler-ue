@@ -5,13 +5,7 @@ public class ShockwaveCaster : MonoBehaviour
     public ShockwaveDefinition Definition;
     [SerializeField] private UnitSpawner _spawner;
 
-    public float Resources;
     [SerializeField] private float _currentCooldown;
-
-    void Start()
-    {
-        _currentCooldown = Definition.Cooldown;
-    }
 
     void Update()
     {
@@ -24,12 +18,22 @@ public class ShockwaveCaster : MonoBehaviour
 
     public bool CanCast()
     {
-        return _currentCooldown <= 0 && Resources >= Definition.ResourceCost;
+        return _currentCooldown <= 0 && IsEnemyInRange();
+    }
+
+    public bool IsEnemyInRange()
+    {
+        foreach(Unit enemy in _spawner.EnemySpawner.SpawnedUnits)
+        {
+            if(Vector3.Distance(transform.position, enemy.transform.position) <= Definition.TriggerRange)
+                return true;
+        }
+
+        return false;
     }
 
     public void Cast()
     {
-        Resources -= Definition.ResourceCost;
         _currentCooldown = Definition.Cooldown;
 
         GameObject newGO = Instantiate(Definition.Prefab, transform.position, Quaternion.identity);

@@ -8,7 +8,7 @@ public class ShockwaveDefinition : ScriptableObject
 
     [Header("Ability")]
     public float Cooldown = 8f;
-    public float ResourceCost = 0f;
+    public float TriggerRange = 2.5f;
 
     [Header("Effect On Units")]
     public float UnitDamage = 1f;
