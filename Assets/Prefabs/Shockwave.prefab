@@ -41,7 +41,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6447162830214465909}
-  m_Mesh: {fileID: -2432090755550338912, guid: 0a5e1e1dba7148442983dcafb1291a4c, type: 3}
+  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!23 &6370508463895746922
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -104,4 +104,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shockwave
   Definition: {fileID: 11400000, guid: 7cdc14f13f866eb4b8dff2d1efd4b53b, type: 2}
+  Owner: {fileID: 0}
   _renderer: {fileID: 6370508463895746922}
