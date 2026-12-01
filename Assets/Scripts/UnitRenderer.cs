@@ -19,8 +19,8 @@ public class UnitRenderer : MonoBehaviour
     private void SetMaterial()
     {
         _renderer = GetComponent<Renderer>();
-        
-        if(_unit.Spawner == Game.Instance.UnitSpawnerRed)
+
+        if(_unit.Spawner == Game.Instance.UnitSpawnerPlayer)
             _renderer.material = _materialRed;
         else
             _renderer.material = _materialBlue;

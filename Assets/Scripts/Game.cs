@@ -5,8 +5,8 @@ public class Game : MonoBehaviour
 {
     public static Game Instance;
 
-    public UnitSpawner UnitSpawnerRed;
-    public UnitSpawner UnitSpawnerBlue;
+    public UnitSpawner UnitSpawnerPlayer;
+    public UnitSpawner UnitSpawnerCPU;
 
     public void Awake()
     {

@@ -52,9 +52,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5674435242038359719, guid: 836f47c7ada92744ab4229d1aa3a308d, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -5236144028246994866, guid: 22303603ca1590945a2df6f1962399c0, type: 3}
     - target: {fileID: 6946969114813553208, guid: 836f47c7ada92744ab4229d1aa3a308d, type: 3}
       propertyPath: m_Name
-      value: UnitSpawnerRight
+      value: UnitSpawner CPU
       objectReference: {fileID: 0}
     - target: {fileID: 9034461971309408406, guid: 836f47c7ada92744ab4229d1aa3a308d, type: 3}
       propertyPath: _unitPrefab
