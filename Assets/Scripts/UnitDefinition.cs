@@ -7,7 +7,7 @@ public class UnitDefinition : ScriptableObject
     public GameObject Prefab;
 
     [Header("Stats")]
-    public float Health;
+    public float MaximumHealth;
 
     [Header("Combat")]
     public float AttackDamage;

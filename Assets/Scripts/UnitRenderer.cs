@@ -2,15 +2,27 @@ using UnityEngine;
 
 public class UnitRenderer : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private Unit _unit;
+
+
+    private Renderer _renderer;
+
+    [SerializeField] private Material _materialRed;
+    [SerializeField] private Material _materialBlue;
+
+    public void Start()
     {
-        
+        SetMaterial();
     }
 
-    // Update is called once per frame
-    void Update()
+
+    private void SetMaterial()
     {
+        _renderer = GetComponent<Renderer>();
         
+        if(_unit.Spawner == Game.Instance.UnitSpawnerRed)
+            _renderer.material = _materialRed;
+        else
+            _renderer.material = _materialBlue;
     }
 }

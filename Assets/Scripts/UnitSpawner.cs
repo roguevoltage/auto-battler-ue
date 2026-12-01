@@ -36,18 +36,20 @@ public class UnitSpawner : MonoBehaviour
 
     public void SpawnUnit()
     {
-        GameObject prefabToSpawn;
-        float randomValue = Random.value;
-        if(randomValue < 0.5f)
-            prefabToSpawn = UnitDefinitions[0].Prefab;
-        else
-            prefabToSpawn = UnitDefinitions[1].Prefab;
-
-        GameObject newGO = Instantiate(prefabToSpawn, transform.position, Quaternion.identity);
+        GameObject newGO = Instantiate(GetPrefabToSpawn(), transform.position, Quaternion.identity);
 
         Unit spawnedUnit = newGO.GetComponent<Unit>();
         spawnedUnit.Spawner = this;
         SpawnedUnits.Add(spawnedUnit);
+    }
+
+    public GameObject GetPrefabToSpawn()
+    {
+        float randomValue = Random.value;
+        if(randomValue < 0.5f)
+            return UnitDefinitions[0].Prefab;
+        else
+            return UnitDefinitions[1].Prefab;
     }
 
     public void RemoveUnit(Unit unit)

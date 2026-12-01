@@ -4,11 +4,6 @@ public class UnitMovement : MonoBehaviour
 {
     [SerializeField] private Unit _unit;
 
-    public float GetMovementSpeed()
-    {
-        return _unit.Definition.MovementSpeed;
-    }
-
     public void MoveForward()
     {
         Vector3 moveDirection;
@@ -21,7 +16,7 @@ public class UnitMovement : MonoBehaviour
             moveDirection = Vector3.right;
         }
 
-        _unit.transform.Translate(moveDirection * GetMovementSpeed() * Time.deltaTime);
+        _unit.transform.Translate(moveDirection * _unit.Definition.MovementSpeed * Time.deltaTime);
     }
 
     public void PushBack(float pushbackDistance)

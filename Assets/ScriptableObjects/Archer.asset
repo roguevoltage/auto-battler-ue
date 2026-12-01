@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitDefinition
   UnitName: Archer
   Prefab: {fileID: 688532779407934300, guid: 06432b607c429ed43af9dff61bae0681, type: 3}
-  Health: 4
+  MaximumHealth: 2
   AttackDamage: 1
   AttackRange: 3
   AttackPushback: 0

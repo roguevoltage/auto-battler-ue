@@ -475,11 +475,11 @@ PrefabInstance:
     - target: {fileID: 1375335984934298039, guid: 56c7c61a8c1b23c44a73a28de895ff87, type: 3}
       propertyPath: 'UnitDefinitions.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: b05911a670d36ce49b518e0de02fa97d, type: 2}
+      objectReference: {fileID: 11400000, guid: df98d2e5f0385124f88c0ae609bf5d4e, type: 2}
     - target: {fileID: 1375335984934298039, guid: 56c7c61a8c1b23c44a73a28de895ff87, type: 3}
       propertyPath: 'UnitDefinitions.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: df98d2e5f0385124f88c0ae609bf5d4e, type: 2}
+      objectReference: {fileID: 11400000, guid: b05911a670d36ce49b518e0de02fa97d, type: 2}
     - target: {fileID: 3002154303073141972, guid: 56c7c61a8c1b23c44a73a28de895ff87, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5
@@ -721,11 +721,11 @@ PrefabInstance:
     - target: {fileID: 1375335984934298039, guid: 65c9318776571c04b97795476e50d8a4, type: 3}
       propertyPath: 'UnitDefinitions.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: b05911a670d36ce49b518e0de02fa97d, type: 2}
+      objectReference: {fileID: 11400000, guid: df98d2e5f0385124f88c0ae609bf5d4e, type: 2}
     - target: {fileID: 1375335984934298039, guid: 65c9318776571c04b97795476e50d8a4, type: 3}
       propertyPath: 'UnitDefinitions.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: df98d2e5f0385124f88c0ae609bf5d4e, type: 2}
+      objectReference: {fileID: 11400000, guid: b05911a670d36ce49b518e0de02fa97d, type: 2}
     - target: {fileID: 3002154303073141972, guid: 65c9318776571c04b97795476e50d8a4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5

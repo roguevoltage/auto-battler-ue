@@ -31,7 +31,9 @@ public class UnitBehaviour : MonoBehaviour
         if(_unit.Combat.IsOnCooldown())
             return;
 
-        List<Unit> enemiesInRange = GetEnemiesInRange();
+        List<Unit> enemiesInRange = GetEnemiesInRange()
+            .OrderBy(u => Vector3.Distance(_unit.transform.position, u.transform.position))
+            .ToList();
 
         if(enemiesInRange.Count > 0)
         {

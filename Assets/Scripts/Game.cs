@@ -13,12 +13,4 @@ public class Game : MonoBehaviour
         Instance = this;
     }
 
-    public List<Unit> GetAllUnits()
-    {
-        List<Unit> allUnits = new List<Unit>();
-        allUnits.AddRange(UnitSpawnerRed.SpawnedUnits);
-        allUnits.AddRange(UnitSpawnerBlue.SpawnedUnits);
-        return allUnits;
-    }
-
 }
