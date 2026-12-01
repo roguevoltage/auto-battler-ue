@@ -8,6 +8,8 @@ public class UnitSpawner : MonoBehaviour
     public float CurrentSpawnInterval;
     public float MaxSpawnInterval;
 
+    public float level;
+
     public List<UnitDefinition> UnitDefinitions = new List<UnitDefinition>();
 
 
@@ -41,6 +43,7 @@ public class UnitSpawner : MonoBehaviour
         Unit spawnedUnit = newGO.GetComponent<Unit>();
         spawnedUnit.Spawner = this;
         SpawnedUnits.Add(spawnedUnit);
+        level++;
     }
 
     public GameObject GetPrefabToSpawn()
