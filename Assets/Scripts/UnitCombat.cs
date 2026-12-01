@@ -6,21 +6,17 @@ public class UnitCombat : MonoBehaviour
 {
     [SerializeField] Unit _unit;
 
-
     [Header("Combat Stats")]
-    public int AttackDamage;
-    public float AttackRange;
     [SerializeField] private float _currentAttackInterval;
-    public float MaxAttackInterval;
 
-    private UnitSpawner GetSpawner() => _unit.Spawner;
-
-    public List<Unit> GetEnemiesInRange()
+    public float GetAttackRange()
     {
-        return Game.Instance.GetAllUnits()
-            .Where(unit => unit.Spawner != GetSpawner() 
-                && Vector3.Distance(transform.position, unit.transform.position) <= AttackRange)
-            .ToList();
+        return _unit.Definition.AttackRange;
+    }
+
+    public bool IsOnCooldown()
+    {
+        return _currentAttackInterval > 0;
     }
 
     public void Start()
@@ -28,30 +24,25 @@ public class UnitCombat : MonoBehaviour
         ResetAttackInterval();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        _currentAttackInterval -= Time.deltaTime;
-        CheckForAttack();
+        if(_currentAttackInterval > 0)
+            _currentAttackInterval -= Time.deltaTime;
     }
 
     public void ResetAttackInterval()
     {
-        _currentAttackInterval = MaxAttackInterval;
+        _currentAttackInterval = _unit.Definition.AttackInterval;
     }
 
-    public void CheckForAttack()
-    {
-        List<Unit> enemiesInRange = GetEnemiesInRange();
-        if(_currentAttackInterval <= 0 && enemiesInRange.Count > 0)
-        {
-            Attack(enemiesInRange[0]);
-            ResetAttackInterval();
-        }
-    }
     public void Attack(Unit enemy)
     {
-        enemy.Health.TakeDamage(AttackDamage);
+        enemy.Health.TakeDamage(
+            _unit.Definition.AttackDamage,
+            _unit.Definition.AttackPushback
+        );
+        
+        ResetAttackInterval();
     }
 
 }

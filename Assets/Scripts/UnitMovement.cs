@@ -1,26 +1,41 @@
 using UnityEngine;
 
-public enum Direction
-{
-    left,
-    right
-}
-
 public class UnitMovement : MonoBehaviour
 {
     [SerializeField] private Unit _unit;
-    [SerializeField] private Direction _direction;
-    [SerializeField] private float _movementSpeed;
 
-    public void Update()
+    public float GetMovementSpeed()
     {
-        if(_direction == Direction.left)
+        return _unit.Definition.MovementSpeed;
+    }
+
+    public void MoveForward()
+    {
+        Vector3 moveDirection;
+        if(_unit.Spawner == Game.Instance.UnitSpawnerBlue)
         {
-            _unit.transform.Translate(Vector3.left * _movementSpeed * Time.deltaTime);
+            moveDirection = Vector3.left;
         }
-        else if(_direction == Direction.right)
+        else
         {
-            _unit.transform.Translate(Vector3.right * _movementSpeed * Time.deltaTime);
+            moveDirection = Vector3.right;
         }
+
+        _unit.transform.Translate(moveDirection * GetMovementSpeed() * Time.deltaTime);
+    }
+
+    public void PushBack(float pushbackDistance)
+    {
+        Vector3 pushbackDirection;
+        if(_unit.Spawner == Game.Instance.UnitSpawnerBlue)
+        {
+            pushbackDirection = Vector3.right;
+        }
+        else
+        {
+            pushbackDirection = Vector3.left;
+        }
+
+        _unit.transform.Translate(pushbackDirection * pushbackDistance); 
     }
 }

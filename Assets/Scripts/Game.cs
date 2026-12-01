@@ -8,7 +8,6 @@ public class Game : MonoBehaviour
     public UnitSpawner UnitSpawnerRed;
     public UnitSpawner UnitSpawnerBlue;
 
-
     public void Awake()
     {
         Instance = this;

@@ -4,20 +4,21 @@ public class UnitHealth : MonoBehaviour
 {
     [SerializeField] private Unit _unit;
 
-    public int MaxHealth;
-    [SerializeField] private int _currentHealth;
-    public int CurrentHealth => _currentHealth;
+    [SerializeField] private float _currentHealth;
+    public float CurrentHealth => _currentHealth;
 
 
     void Start()
     {
-        _currentHealth = MaxHealth;
+        _currentHealth = _unit.Definition.Health;
     }
 
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(float damage, float pushbackDistance)
     {
         _currentHealth -= damage;
+        _unit.Movement.PushBack(pushbackDistance);
+
         if(_currentHealth <= 0)
         {
             _currentHealth = 0;
@@ -27,7 +28,7 @@ public class UnitHealth : MonoBehaviour
 
     private void Die()
     {
-        Destroy(gameObject);
         _unit.Spawner.RemoveUnit(_unit);
+        Destroy(_unit.gameObject);
     }
 }

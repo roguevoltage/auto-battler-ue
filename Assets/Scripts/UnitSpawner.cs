@@ -3,10 +3,12 @@ using System.Collections.Generic;
 
 public class UnitSpawner : MonoBehaviour
 {
-    [SerializeField] private GameObject _unitPrefab;
+    public UnitSpawner EnemySpawner;
 
     public float CurrentSpawnInterval;
     public float MaxSpawnInterval;
+
+    public List<UnitDefinition> UnitDefinitions = new List<UnitDefinition>();
 
 
     public List<Unit> SpawnedUnits = new List<Unit>();
@@ -34,9 +36,16 @@ public class UnitSpawner : MonoBehaviour
 
     public void SpawnUnit()
     {
-        GameObject go = Instantiate(_unitPrefab, transform.position, Quaternion.identity);
+        GameObject prefabToSpawn;
+        float randomValue = Random.value;
+        if(randomValue < 0.5f)
+            prefabToSpawn = UnitDefinitions[0].Prefab;
+        else
+            prefabToSpawn = UnitDefinitions[1].Prefab;
 
-        Unit spawnedUnit = go.GetComponent<Unit>();
+        GameObject newGO = Instantiate(prefabToSpawn, transform.position, Quaternion.identity);
+
+        Unit spawnedUnit = newGO.GetComponent<Unit>();
         spawnedUnit.Spawner = this;
         SpawnedUnits.Add(spawnedUnit);
     }
@@ -46,6 +55,4 @@ public class UnitSpawner : MonoBehaviour
         if(SpawnedUnits.Contains(unit))
             SpawnedUnits.Remove(unit);
     }
-
-
 }
