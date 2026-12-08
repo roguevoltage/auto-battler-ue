@@ -583,7 +583,7 @@ PrefabInstance:
       objectReference: {fileID: 1603718738}
     - target: {fileID: 1375335984934298039, guid: 56c7c61a8c1b23c44a73a28de895ff87, type: 3}
       propertyPath: UnitDefinitions.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1375335984934298039, guid: 56c7c61a8c1b23c44a73a28de895ff87, type: 3}
       propertyPath: 'UnitDefinitions.Array.data[0]'
@@ -593,6 +593,10 @@ PrefabInstance:
       propertyPath: 'UnitDefinitions.Array.data[1]'
       value: 
       objectReference: {fileID: 11400000, guid: b05911a670d36ce49b518e0de02fa97d, type: 2}
+    - target: {fileID: 1375335984934298039, guid: 56c7c61a8c1b23c44a73a28de895ff87, type: 3}
+      propertyPath: 'UnitDefinitions.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 57f3c4cdcd91ff04f9418e64d1e8f0e0, type: 2}
     - target: {fileID: 3002154303073141972, guid: 56c7c61a8c1b23c44a73a28de895ff87, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5
@@ -829,7 +833,7 @@ PrefabInstance:
       objectReference: {fileID: 580077885}
     - target: {fileID: 1375335984934298039, guid: 65c9318776571c04b97795476e50d8a4, type: 3}
       propertyPath: UnitDefinitions.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1375335984934298039, guid: 65c9318776571c04b97795476e50d8a4, type: 3}
       propertyPath: 'UnitDefinitions.Array.data[0]'
@@ -839,6 +843,10 @@ PrefabInstance:
       propertyPath: 'UnitDefinitions.Array.data[1]'
       value: 
       objectReference: {fileID: 11400000, guid: b05911a670d36ce49b518e0de02fa97d, type: 2}
+    - target: {fileID: 1375335984934298039, guid: 65c9318776571c04b97795476e50d8a4, type: 3}
+      propertyPath: 'UnitDefinitions.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 57f3c4cdcd91ff04f9418e64d1e8f0e0, type: 2}
     - target: {fileID: 3002154303073141972, guid: 65c9318776571c04b97795476e50d8a4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5

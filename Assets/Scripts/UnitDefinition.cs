@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 [CreateAssetMenu(fileName = "NewUnitDefinition", menuName = "Unit Definition")]
 public class UnitDefinition : ScriptableObject
@@ -10,10 +11,7 @@ public class UnitDefinition : ScriptableObject
     public float MaximumHealth;
 
     [Header("Combat")]
-    public float AttackDamage;
-    public float AttackRange;
-    public float AttackPushback;
-    public float AttackInterval;
+    public UnitAbilityDefinition Ability;
 
     [Header("Movement")]
     public float MovementSpeed;

@@ -9,19 +9,14 @@ public class UnitCombat : MonoBehaviour
     [Header("Combat Stats")]
     [SerializeField] private float _currentAttackInterval;
 
-    public float GetAttackRange()
-    {
-        return _unit.Definition.AttackRange;
-    }
-
     public bool IsOnCooldown()
     {
         return _currentAttackInterval > 0;
     }
 
-    public void Start()
+    public void SetCooldown(float cooldown)
     {
-        ResetAttackInterval();
+        _currentAttackInterval = cooldown;
     }
 
     void Update()
@@ -30,19 +25,5 @@ public class UnitCombat : MonoBehaviour
             _currentAttackInterval -= Time.deltaTime;
     }
 
-    public void ResetAttackInterval()
-    {
-        _currentAttackInterval = _unit.Definition.AttackInterval;
-    }
-
-    public void Attack(Unit enemy)
-    {
-        enemy.Health.TakeDamage(
-            _unit.Definition.AttackDamage,
-            _unit.Definition.AttackPushback
-        );
-        
-        ResetAttackInterval();
-    }
 
 }

@@ -6,38 +6,22 @@ public class UnitBehaviour : MonoBehaviour
 {
     [SerializeField] Unit _unit;
 
-    public List<Unit> GetEnemiesInRange()
-    {
-        List<Unit> unitsInRange = new List<Unit>();
-
-        foreach(Unit otherUnit in _unit.Spawner.EnemySpawner.SpawnedUnits)
-        {
-            if(Vector3.Distance(_unit.transform.position, otherUnit.transform.position) <= _unit.Combat.GetAttackRange())
-            {
-                unitsInRange.Add(otherUnit);
-            }
-        }
-
-        return unitsInRange;
-    }
-
     public void Update()
     {
+        if(_unit.Combat.IsOnCooldown())
+            return;
+
         MakeDecision();
     }
 
     public void MakeDecision()
     {
-        if(_unit.Combat.IsOnCooldown())
-            return;
-
-        List<Unit> enemiesInRange = GetEnemiesInRange()
-            .OrderBy(u => Vector3.Distance(_unit.transform.position, u.transform.position))
-            .ToList();
-
-        if(enemiesInRange.Count > 0)
+        if(_unit.Definition.Ability.CanBeExecuted(_unit))
         {
-            _unit.Combat.Attack(enemiesInRange[0]);
+            if(_unit.Definition.Ability.TryToPerform(_unit) == true)
+            {
+                _unit.Combat.SetCooldown(_unit.Definition.Ability.MaxCooldown);
+            }
         }
         else
         {

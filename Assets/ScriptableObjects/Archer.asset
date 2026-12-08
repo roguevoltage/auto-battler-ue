@@ -15,8 +15,5 @@ MonoBehaviour:
   UnitName: Archer
   Prefab: {fileID: 688532779407934300, guid: 06432b607c429ed43af9dff61bae0681, type: 3}
   MaximumHealth: 2
-  AttackDamage: 1
-  AttackRange: 3
-  AttackPushback: 0
-  AttackInterval: 3
+  Ability: {fileID: 11400000, guid: 3a4128574748fb446950ea3e0ea3cd0d, type: 2}
   MovementSpeed: 0.3
