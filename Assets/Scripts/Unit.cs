@@ -11,4 +11,6 @@ public class Unit : MonoBehaviour
 
     [SerializeField] private UnitCombat _combat;
     public UnitCombat Combat => _combat;
+
+    public UnitStatus Status;
 }
