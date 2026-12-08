@@ -45,11 +45,11 @@ public class UnitSpawner : MonoBehaviour
 
     public GameObject GetPrefabToSpawn()
     {
-        float randomValue = Random.value;
-        if(randomValue < 0.5f)
-            return UnitDefinitions[0].Prefab;
-        else
-            return UnitDefinitions[1].Prefab;
+        if(UnitDefinitions.Count == 0)
+            return null;
+
+        int randomIndex = Random.Range(0, UnitDefinitions.Count);
+        return UnitDefinitions[randomIndex].Prefab;
     }
 
     public void RemoveUnit(Unit unit)

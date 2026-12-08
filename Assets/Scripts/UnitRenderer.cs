@@ -15,14 +15,17 @@ public class UnitRenderer : MonoBehaviour
         SetMaterial();
     }
 
-
     private void SetMaterial()
     {
         _renderer = GetComponent<Renderer>();
+        _renderer.material = GetMaterial();
+    }
 
-        if(_unit.Spawner == Game.Instance.UnitSpawnerPlayer)
-            _renderer.material = _materialRed;
+    private Material GetMaterial()
+    {
+        if(_unit.IsPlayerUnit)
+            return _materialRed;
         else
-            _renderer.material = _materialBlue;
+            return _materialBlue;
     }
 }

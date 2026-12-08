@@ -290,7 +290,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unit
   Definition: {fileID: 11400000, guid: df98d2e5f0385124f88c0ae609bf5d4e, type: 2}
-  Spawner: {fileID: 0}
+  IsPlayerUnit: 0
+  _spawner: {fileID: 0}
   Health: {fileID: 6839733165184285718}
   Behaviour: {fileID: 2837380517772880958}
   _movement: {fileID: 5232737611557713126}

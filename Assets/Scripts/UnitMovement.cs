@@ -20,12 +20,10 @@ public class UnitMovement : MonoBehaviour
             return Vector3.right;
     }
 
-
     public void MoveForward()
     {
         _unit.transform.Translate(GetMoveDirection() * _unit.Definition.MovementSpeed * Time.deltaTime);
     }
-
 
     public void PushBack(float pushbackDistance)
     {
