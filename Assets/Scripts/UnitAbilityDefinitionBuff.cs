@@ -9,6 +9,7 @@ public class UnitAbilityDefinitionBuff : UnitAbilityDefinitionStatusEffect
     {
         return performer.Spawner.SpawnedUnits
             .Where(t => t != null
+                && IsInSameLane(performer, t)
                 && IsInRange(performer, t)
                 && t.Status.CanReceiveStatusEffect(StatusEffect)
             )

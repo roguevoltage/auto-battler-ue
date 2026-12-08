@@ -3,6 +3,7 @@ using UnityEngine;
 public class Unit : MonoBehaviour
 {
     public UnitDefinition Definition;
+    public Lane Lane;
 
     public bool IsPlayerUnit;
     [SerializeField] private UnitSpawner _spawner;

@@ -36,10 +36,16 @@ public class UnitSpawner : MonoBehaviour
 
     public void SpawnUnit()
     {
-        GameObject newGO = Instantiate(GetPrefabToSpawn(), transform.position, Quaternion.identity);
+        Lane lane = Game.Instance.GetRandomLane();
+        Vector3 spawnPosition = transform.position;
+        if(lane != null)
+            spawnPosition.z = lane.transform.position.z;
+
+        GameObject newGO = Instantiate(GetPrefabToSpawn(), spawnPosition, Quaternion.identity);
 
         Unit spawnedUnit = newGO.GetComponent<Unit>();
         spawnedUnit.Spawner = this;
+        spawnedUnit.Lane = lane;
         SpawnedUnits.Add(spawnedUnit);
     }
 

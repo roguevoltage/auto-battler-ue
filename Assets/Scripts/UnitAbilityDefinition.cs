@@ -18,6 +18,11 @@ public abstract class UnitAbilityDefinition : ScriptableObject
         return Vector3.Distance(performer.transform.position, target.transform.position) <= Range;
     }
 
+    protected bool IsInSameLane(Unit performer, Unit target)
+    {
+        return performer.Lane == target.Lane;
+    }
+
     public virtual bool TryToPerform(Unit unit)
     {
         return false;

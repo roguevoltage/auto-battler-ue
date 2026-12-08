@@ -14,6 +14,7 @@ public class UnitAbilityDefinitionPhysical : UnitAbilityDefinition
         return performer.Spawner.EnemySpawner.SpawnedUnits
             .Where(x => x != null
                 && x.Health.CurrentHealth > 0
+                && IsInSameLane(performer, x)
                 && IsInRange(performer, x)
                 )
             .ToList();
