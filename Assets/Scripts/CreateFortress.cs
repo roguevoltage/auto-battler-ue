@@ -4,17 +4,21 @@ using UnityEngine;
 public class CreateFortress : MonoBehaviour
 {
     public UnitSpawner spawnerParent;
+    public GameObject fortPos;
 
     public GameObject fortress;
+    public bool spawnedFort = false;
     void Update()
     {
-        if(spawnerParent.level >= 10)
-        {
-            Fortress();
-        }
+        Fortress();
     }
     void Fortress()
     {
-        Instantiate(fortress, spawnerParent.transform.position, Quaternion.identity);
+        if (spawnerParent.level == 10 && spawnedFort == false)
+        {
+            Instantiate(fortress, fortPos.transform.position, Quaternion.identity);
+            spawnedFort = true;
+            return;
+        }
     }
 }
