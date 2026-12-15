@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class UnitHealth : MonoBehaviour
 {
@@ -8,23 +9,20 @@ public class UnitHealth : MonoBehaviour
     [SerializeField] private float _currentHealth;
     public float CurrentHealth => _currentHealth;
 
-    /// <summary>
-    /// Invoked when the unit takes damage. The first parameter is the amount of damage taken, and the second parameter is the remaining health.
-    /// </summary>
-    [HideInInspector] public UnityEvent<float, float> TookDamage = new UnityEvent<float, float>();
+    [HideInInspector] public UnityEvent<Attack, float> OnDamage = new UnityEvent<Attack, float>();
 
     void OnEnable()
     {
         _currentHealth = _unit.Definition.MaximumHealth;
     }
 
-    public void TakeDamage(float damage, float pushbackDistance)
+    public void TakeDamage(Attack attack)
     {
-        _currentHealth -= damage;
+        _currentHealth -= attack.DamageValue;
 
-        _unit.Movement.PushBack(pushbackDistance);
+        _unit.Movement.PushBack(attack.PushbackDistance);
 
-        TookDamage.Invoke(damage, _currentHealth);
+        OnDamage.Invoke(attack, _currentHealth);
 
         if(_currentHealth <= 0)
         {

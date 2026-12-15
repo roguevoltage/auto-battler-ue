@@ -12,16 +12,19 @@ public class UnitHealthBar : MonoBehaviour
         _healthBar.value = _unit.Health.CurrentHealth;
 
 
-        _unit.Health.TookDamage.AddListener(RefreshHealthBar);
+        _unit.Health.OnDamage.AddListener(RefreshHealthBar);
     }
 
-    private void RefreshHealthBar(float damage, float remainingHealth)
+
+    private void RefreshHealthBar(Attack incomingAttack, float currentHealth)
     {
-        _healthBar.value = remainingHealth;
+        _healthBar.value = currentHealth;
     }
+
+
 
     private void OnDestroy()
     {
-        _unit.Health.TookDamage.RemoveListener(RefreshHealthBar);
+        _unit.Health.OnDamage.RemoveListener(RefreshHealthBar);
     }
 }

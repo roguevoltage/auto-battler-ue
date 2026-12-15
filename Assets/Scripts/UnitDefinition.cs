@@ -10,6 +10,7 @@ public class UnitDefinition : ScriptableObject
     public float MaximumHealth;
 
     [Header("Combat")]
+    public DamageType DamageType;
     public float AttackDamage;
     public float AttackRange;
     public float AttackPushback;

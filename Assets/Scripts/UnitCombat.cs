@@ -2,9 +2,16 @@ using UnityEngine;
 using System.Linq;
 using System.Collections.Generic;
 
+public enum DamageType
+{
+    Arrow,
+    Blade
+}
+
 public class UnitCombat : MonoBehaviour
 {
     [SerializeField] Unit _unit;
+
 
     [Header("Combat Stats")]
     [SerializeField] private float _currentAttackInterval;
@@ -37,11 +44,22 @@ public class UnitCombat : MonoBehaviour
 
     public void Attack(Unit enemy)
     {
-        enemy.Health.TakeDamage(
-            _unit.Definition.AttackDamage,
-            _unit.Definition.AttackPushback
-        );
+        Attack attackObject = new Attack();
+        attackObject.Attacker = _unit;
+        attackObject.DamageType = _unit.Definition.DamageType;
+        attackObject.Timestamp = System.DateTime.Now;
+        attackObject.DamageValue = _unit.Definition.AttackDamage;
+        attackObject.PushbackDistance = _unit.Definition.AttackPushback;
+
+
+        enemy.Health.TakeDamage(attackObject);
+
+        // enemy.Health.TakeDamage(
+        //     _unit.Definition.AttackDamage,
+        //     _unit.Definition.AttackPushback
+        // );
         
+
         ResetAttackInterval();
     }
 
