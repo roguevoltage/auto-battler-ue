@@ -24,6 +24,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Swordsman
       objectReference: {fileID: 0}
+    - target: {fileID: 3508727578626065274, guid: 63491e5f4ac1f754caede464d709cae5, type: 3}
+      propertyPath: _damageType
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8859056524889163833, guid: 63491e5f4ac1f754caede464d709cae5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
